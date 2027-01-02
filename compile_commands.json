@@ -1,0 +1,20 @@
+[
+{
+  "directory": "/Users/keithleonardo/Personal/Terminos/examples/build",
+  "command": "/usr/bin/c++  -I/Users/keithleonardo/Personal/Terminos/./src -std=gnu++17 -arch arm64 -Wall -g -O3 -o CMakeFiles/minesweeper.dir/minesweeper.cpp.o -c /Users/keithleonardo/Personal/Terminos/examples/minesweeper.cpp",
+  "file": "/Users/keithleonardo/Personal/Terminos/examples/minesweeper.cpp",
+  "output": "CMakeFiles/minesweeper.dir/minesweeper.cpp.o"
+},
+{
+  "directory": "/Users/keithleonardo/Personal/Terminos/examples/build",
+  "command": "/usr/bin/c++  -I/Users/keithleonardo/Personal/Terminos/./src -std=gnu++17 -arch arm64 -Wall -g -O3 -o CMakeFiles/snake.dir/snake.cpp.o -c /Users/keithleonardo/Personal/Terminos/examples/snake.cpp",
+  "file": "/Users/keithleonardo/Personal/Terminos/examples/snake.cpp",
+  "output": "CMakeFiles/snake.dir/snake.cpp.o"
+},
+{
+  "directory": "/Users/keithleonardo/Personal/Terminos/examples/build/Terminos",
+  "command": "/Users/keithleonardo/micromamba/envs/c2/bin/cc -DTerminos_EXPORTS -I/Users/keithleonardo/Personal/Terminos/./src -std=gnu23 -arch arm64 -mmacosx-version-min=11.0 -fPIC -Wall -g -O3 -fPIC -o CMakeFiles/Terminos.dir/src/Surface.c.o -c /Users/keithleonardo/Personal/Terminos/src/Surface.c",
+  "file": "/Users/keithleonardo/Personal/Terminos/src/Surface.c",
+  "output": "Terminos/CMakeFiles/Terminos.dir/src/Surface.c.o"
+}
+]
