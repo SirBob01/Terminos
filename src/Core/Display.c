@@ -112,11 +112,12 @@ void refresh_display(display_t *display, termino_t clear_value) {
             // Skip cells that are exactly the same
             if (curr == prev) continue;
 
-            uint8_t text = curr & 255;
+            uint8_t l = curr;
+            uint8_t r = (curr >> 56);
             color32_t foreground = (curr >> 8) & 0xffffff;
             color32_t background = (curr >> 32) & 0xffffff;
 
-            if (text != ' ' && foreground != last_foreground) {
+            if ((l != ' ' || r != ' ') && foreground != last_foreground) {
                 uint8_t r = (foreground >> 16) & 255;
                 uint8_t g = (foreground >> 8) & 255;
                 uint8_t b = foreground & 255;
@@ -155,8 +156,8 @@ void refresh_display(display_t *display, termino_t clear_value) {
                                           1 + y,
                                           1 + x * 2);
             }
-            display->buffer[buffer_length++] = text;
-            display->buffer[buffer_length++] = text;
+            display->buffer[buffer_length++] = l;
+            display->buffer[buffer_length++] = r;
 
             // Update prev cursor position
             last_cx = x;

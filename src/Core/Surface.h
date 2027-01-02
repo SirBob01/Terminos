@@ -151,4 +151,19 @@ void draw_fill_polygon_surface(surface_t *surface,
                                int *indices,
                                int index_count);
 
+/**
+ * @brief Draw text onto a surface.
+ *
+ * @param surface
+ * @param text
+ * @param foreground
+ * @param background
+ * @param position
+ */
+void draw_text_surface(surface_t *surface,
+                       const char *text,
+                       color_t foreground,
+                       color_t background,
+                       vec2_t position);
+
 #endif

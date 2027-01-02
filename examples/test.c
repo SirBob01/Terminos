@@ -142,6 +142,17 @@ int main(int argc, char **argv) {
         float w = surface->color.size.x;
         float h = surface->color.size.y;
 
+        draw_text_surface(&surface->color,
+                          "Hello, world",
+                          COLOR_CYAN,
+                          COLOR_WHITE,
+                          (vec2_t){x - 3, y - 1});
+        draw_text_surface(&surface->color,
+                          "Another Line",
+                          COLOR_CYAN,
+                          COLOR_WHITE,
+                          (vec2_t){x - 3, y + 1});
+
         float angle = terminos.clock.now;
         draw_circle_surface(&surface->color,
                             (termino_t){'a', COLOR_WHITE, COLOR_BLACK},

@@ -1,5 +1,6 @@
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include <Core/Surface.h>
 #include <Math/Utils.h>
@@ -494,5 +495,34 @@ void draw_fill_polygon_surface(surface_t *surface,
                 }
             }
         }
+    }
+}
+
+void draw_text_surface(surface_t *surface,
+                       const char *text,
+                       color_t foreground,
+                       color_t background,
+                       vec2_t position) {
+    if (position.y < 0 || position.y >= surface->size.y) return;
+
+    uint64_t l, r;
+    uint64_t pfg = pack_color(foreground);
+    uint64_t pbg = pack_color(background);
+
+    int n = strlen(text);
+    for (int v = 0; v < n; v += 2) {
+        int x = position.x + (v >> 1);
+
+        // Skip out of bounds text
+        if (x < 0) continue;
+        if (x >= surface->size.x) break;
+
+        // Get L and R text
+        l = text[v + 0];
+        r = v + 1 >= n ? ' ' : text[v + 1];
+
+        // Custom packed termino with separate L and R characters
+        int i = _buffer_index(x, position.y, surface);
+        surface->buffer[i] = l | (pfg << 8) | (pbg << 32) | (r << 56);
     }
 }

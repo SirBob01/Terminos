@@ -8,10 +8,10 @@
 /**
  * @brief Packed termino.
  *
- *  8 bits : text
+ *  8 bits : text (L)
  * 24 bits : foreground
  * 24 bits : background
- *  8 bits : <unused>
+ *  8 bits : text (R)
  */
 typedef uint64_t termino64_t;
 
@@ -29,9 +29,9 @@ typedef struct {
  * @brief Pack a termino into a 64-bit integer
  *
  * @param termino
- * @return uint64_t
+ * @return termino64_t
  */
-uint64_t pack_termino(termino_t termino);
+termino64_t pack_termino(termino_t termino);
 
 /**
  * @brief Default "null" termino.
